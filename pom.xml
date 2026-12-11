@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.dash</groupId>
-	<artifactId>ingestion</artifactId>
+	<artifactId>log-ingestion</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

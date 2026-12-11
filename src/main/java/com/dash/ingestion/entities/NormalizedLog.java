@@ -1,12 +1,13 @@
 package com.dash.ingestion.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+
+import java.sql.Timestamp;
+import java.time.Instant;
 
 @Entity
 @Getter
@@ -18,5 +19,18 @@ public class NormalizedLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String log;
+    @Column(updatable = false, nullable = false)
+    private Instant time;
+
+    @Column(updatable = false, nullable = false)
+    private String serviceName;
+
+    @Column(updatable = false, nullable = false)
+    private String method;
+
+    @Column(updatable = false, nullable = false)
+    private String endpoint;
+
+    @Column(updatable = false, nullable = false)
+    private String username;
 }

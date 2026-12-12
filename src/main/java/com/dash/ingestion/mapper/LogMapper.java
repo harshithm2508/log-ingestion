@@ -12,6 +12,8 @@ public class LogMapper {
                 .method(log.getMethod())
                 .endpoint(log.getEndpoint())
                 .id(log.getId())
+                .service(log.getServiceName())
+                .time(log.getTime())
                 .build();
     }
 }

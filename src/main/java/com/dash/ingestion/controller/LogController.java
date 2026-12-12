@@ -23,15 +23,7 @@ public class LogController {
 
     @PostMapping
     public ResponseEntity<IngestResponse> ingestLog(@RequestBody String rawLog){
-        NormalizedLog normalizedLog = ingestionService.ingest(rawLog);
-
-        IngestResponse response = new IngestResponse();
-        response.setEndpoint(normalizedLog.getEndpoint());
-        response.setUser(normalizedLog.getUsername());
-        response.setMethod(normalizedLog.getMethod());
-        response.setId(normalizedLog.getId());
-        response.setService(normalizedLog.getServiceName());
-
+        IngestResponse response = ingestionService.ingest(rawLog);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
@@ -40,8 +32,7 @@ public class LogController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "50") int size
     ){
-        Pageable pageable = PageRequest.of(page, Math.min(size, 500), Sort.by("time").descending());
-
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1,500), Sort.by("time").descending());
         return ingestionService.getAllLogs(pageable);
     }
 }

@@ -1,8 +1,8 @@
 package com.dash.ingestion.domain;
 
-import jakarta.persistence.Entity;
 import lombok.*;
-import org.springframework.http.HttpStatus;
+
+import java.time.Instant;
 
 @Getter
 @Builder
@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 @NoArgsConstructor
 public class IngestResponse {
 
+    private Instant time;
     private String user;
     private String method;
     private String service;

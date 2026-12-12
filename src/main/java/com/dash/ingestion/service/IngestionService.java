@@ -5,7 +5,6 @@ import com.dash.ingestion.domain.IngestResponse;
 import com.dash.ingestion.entities.NormalizedLog;
 import com.dash.ingestion.mapper.LogMapper;
 import com.dash.ingestion.repository.NormalizedLogRepository;
-import com.dash.ingestion.repository.RawLogRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -28,7 +27,7 @@ public class IngestionService {
         return logMapper.toResponse(saved);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<IngestResponse> getAllLogs(Pageable pageable){
         return normalizedLogRepository.findAll(pageable)
                 .map(logMapper::toResponse);

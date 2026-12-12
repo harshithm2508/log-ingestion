@@ -1,7 +1,6 @@
 package com.dash.ingestion.controller;
 
 import com.dash.ingestion.domain.IngestResponse;
-import com.dash.ingestion.entities.NormalizedLog;
 import com.dash.ingestion.service.IngestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
